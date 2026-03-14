@@ -8,7 +8,7 @@ const ProtectedRoute = ({ allowedRole }) => {
   const token = localStorage.getItem("login-Token");
   const [openSideBar, setOpenSideBar] = useState(false);
 
-  if (!user || !token) {
+  if (!user) {
     alert("Invalid cradientials");
     return <Navigate to="/" replace />;
   }
@@ -33,7 +33,7 @@ const ProtectedRoute = ({ allowedRole }) => {
 
           <Sidebar openSideBar={openSideBar} closeSidebar={setOpenSideBar} />
 
-          <div className="flex-1 overflow-y-auto bg-gray-100 p-5">
+          <div className="flex-1 bg-gray-100 p-5">
             <Outlet />
           </div>
         </div>

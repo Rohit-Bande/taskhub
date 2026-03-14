@@ -34,9 +34,9 @@ const Sidebar = ({ openSideBar, closeSidebar }) => {
       <div
         className={`
       fixed lg:translate-x-0
-      top-19 left-0
+      top-20 left-0
       h-full w-72
-      bg-yellow-400
+      shadow-lg bg-white
       flex flex-col justify-between
         transform transition-transform duration-300 ease-in-out
       z-50
@@ -49,7 +49,7 @@ const Sidebar = ({ openSideBar, closeSidebar }) => {
         </div>
 
         <div
-          className={`${openSideBar ? "flex" : "hidden"} lg:flex md:flex h-full bg-yellow-400 w-72 flex flex-col justify-between overflow-y-auto`}
+          className={`${openSideBar ? "flex" : "hidden"} lg:flex md:flex h-full w-72 flex flex-col justify-between overflow-y-auto`}
         >
           <ul className="flex flex-col ml-10 pt-7 gap-5">
             {user.role === "admin" && (

@@ -6,8 +6,6 @@ import { createTask } from "../features/taskSlice";
 const CreateTask = () => {
   const employee = useSelector((state) => state.employee);
 
-  console.log(employee);
-
   const dispatch = useDispatch();
 
   const handleTask = (values) => {

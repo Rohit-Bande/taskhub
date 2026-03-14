@@ -1,7 +1,7 @@
 import { Field, Form, Formik } from "formik";
 import React from "react";
 import { useDispatch } from "react-redux";
-import { getTask, updateTask } from "../../features/taskSlice";
+import { updateTask } from "../../features/taskSlice";
 
 const ModelPopup = ({ userDetail, setIsShow }) => {
   const dispatch = useDispatch();

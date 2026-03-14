@@ -33,13 +33,16 @@ const LoginPage = () => {
   const navigate = useNavigate();
 
   const handleSubmit = (values) => {
+    console.log("Employees:", employees);
+    console.log("Login values:", values);
+
     if (admin.email === values.email && admin.password === values.password) {
       localStorage.setItem("user", JSON.stringify(admin));
       navigate("/admin/dashboard");
       return;
     }
 
-    const employee = employees.find(
+    const employee = employees?.find(
       (emp) => emp.email === values.email && emp.password === values.password,
     );
 

@@ -1,15 +1,11 @@
-import {
-  createAsyncThunk,
-  createSlice,
-  isRejectedWithValue,
-} from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 export const getTask = createAsyncThunk(
   "getTask",
-  async (_, { rejectWithValue }) => {
+  async (page = 1, { rejectWithValue }) => {
     try {
       const res = await fetch(
-        "https://69aa8a33e051e9456fa1b38e.mockapi.io/taskhub/taskhub",
+        `https://69aa8a33e051e9456fa1b38e.mockapi.io/taskhub/taskhub?page=${page}&limit=6`,
       );
       const data = await res.json();
       return data;
@@ -34,8 +30,6 @@ export const createTask = createAsyncThunk(
         },
       );
       const data = await res.json();
-      console.log(data);
-
       return data;
     } catch (error) {
       return rejectWithValue(error);
@@ -71,6 +65,7 @@ export const taskSlice = createSlice({
     totalTask: [],
     loading: false,
     error: null,
+    hasMore: true,
   },
   extraReducers: (builder) => {
     builder
@@ -78,8 +73,14 @@ export const taskSlice = createSlice({
         state.loading = true;
       })
       .addCase(getTask.fulfilled, (state, action) => {
+        console.log("API DATA LENGTH:", action.payload.length);
+
         state.loading = false;
-        state.totalTask = action.payload;
+        if (action.payload.length === 0) {
+          state.hasMore = false;
+        } else {
+          state.totalTask = [...state.totalTask, ...action.payload];
+        }
       })
       .addCase(getTask.rejected, (state, action) => {
         state.loading = false;

@@ -13,7 +13,7 @@ const Navbar = ({ setOpenSideBar }) => {
 
   return (
     <>
-      <div className="fixed w-full bg-blue-400 h-20 z-99 flex flex-shrink-0 justify-between items-center px-4 md:px-10 lg:px-20">
+      <div className="fixed w-full bg-blue-400 h-20 flex flex-shrink-0 justify-between items-center px-4 md:px-10 lg:px-20">
         <h1>Task-Hub</h1>
         <div className="hidden flex gap-10 lg:flex ">
           <button
