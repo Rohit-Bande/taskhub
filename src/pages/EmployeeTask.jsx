@@ -73,6 +73,7 @@ const EmployeeTask = () => {
                             setOpenModel(true);
                             setCurrentTask(task);
                           }}
+                          className="bg-blue-400 px-2 rounded"
                         >
                           View
                         </button>
